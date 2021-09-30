@@ -25,4 +25,11 @@ class GreatAssertionTests(GreatAssertions):
         self.assertExpectTableRowCountToEqual(df, 3)
 ```
 
+In the example above, if the row-count fails, then would receive an error message e.g. `expected row count is 4 the actual was 3 : `. An additional msg can be tacked on the end. 
+
+```python
+self.assertExpectTableRowCountToEqual(df, 3, "my bespoke message")
+``` 
+
+The full response would be `expected row count is 4 the actual was 3 : my bespoke message`
 
