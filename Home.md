@@ -50,3 +50,10 @@ If we were looking at ranges for `col_1` we could see that 1 and 2 are the most 
 ```python
 assertExpectColumnValuesToBeBetween(df, min_value=1, max_value=7)
 ```
+
+Although this would assert correctly, we might want to add some additional confirmation. The expectation `assertExpectColumnMeanToBeBetween` would provide a secondary check to make sure that the overall measure should be closer to 1 or 2.
+
+```python
+assertExpectColumnMeanToBeBetween(df, min_value=1, max_value=3)
+```
+
