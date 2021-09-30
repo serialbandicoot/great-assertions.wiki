@@ -33,3 +33,20 @@ self.assertExpectTableRowCountToEqual(df, 3, "my bespoke message")
 
 The full response would be `expected row count is 4 the actual was 3 : my bespoke message`
 
+## Complex Expectations
+
+In practice we have found that using several expectations is a good way to provide coverage when verifying the quality of the data-source. For example if we had a data set:
+
+|  col_1 | col_2 | col_3 |
+| - | - | - |
+| 1  | Y | Hello |
+| 2  | Y | Hello |
+| 2  | N | World |
+| 1  | N | World |
+| 7  |   | Bye |
+
+If we were looking at ranges for `col_1` we could see that 1 and 2 are the most common value, however there is an outlier of 7. Therefore if we were to use the range expectation. 
+
+```python
+assertExpectColumnValuesToBeBetween(df, min_value=1, max_value=7)
+```
