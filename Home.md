@@ -63,10 +63,11 @@ If we wanted to test the value counts (pandas function) of a column, we can use 
 
 ```python
 df = pd.DataFrame(
-        {
+            {
                 "col_1": ["Y", "Y", "N", "Y", "Y", "N", "N", "Y", "N", ""],
             }
         )
+
         value_counts = {
             "Y": {"min": 45, "max": 55},
             "N": {"min": 35, "max": 45},
