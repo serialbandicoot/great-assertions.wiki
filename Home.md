@@ -16,7 +16,7 @@ The major difference with GE and this library, is that this library is intended 
 The code snippet below, shows the basic interaction with great-assertions. Instead of inheriting `unittest.TestCase`, we exchange this for `GreatAssertions`. This means that we still get access to all the is `unittest`, it just now that we also have access to the great-assertions expectations.
 
 ```python
-from great_assertions.great_assertions import GreatAssertions
+from great_assertions import GreatAssertions
 import pandas as pd
 
 class GreatAssertionTests(GreatAssertions):
