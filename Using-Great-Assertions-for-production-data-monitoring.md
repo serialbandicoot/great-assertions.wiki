@@ -44,3 +44,6 @@ result = test_runner.run(suite)
 ### Display Code
 
 GA will provide a sample Notebook, which can be dropped into an existing project, with a small amount of configuration the default code should be able to render the results set. GA will also provide a series of analytical reports/charts etc, which can give instance out of the box information about the data.
+
+
+[Example Reorting](https://github.com/serialbandicoot/great-assertions/blob/master/notebooks/report_view.ipynb)
