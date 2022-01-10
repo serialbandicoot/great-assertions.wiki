@@ -12,7 +12,7 @@ The following list is an example of the types of storage, which are often found 
 
 - Log Analytics (Azure)
 - File XML (Junit) 
-- Database e.g. Databricks
+- Storage e.g. Databricks
 
 ### Displaying the results
 
