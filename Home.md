@@ -22,13 +22,13 @@ import pandas as pd
 class GreatAssertionTests(GreatAssertions):
     def test_expect_table_row_count_to_equal(self):
         df = pd.DataFrame({"col_1": [100, 200, 300], "col_2": [10, 20, 30]})
-        self.assertExpectTableRowCountToEqual(df, 3)
+        self.expect_table_row_count_to_equal(df, 3)
 ```
 
 In the example above, if the row-count fails, then would receive an error message e.g. `expected row count is 4 the actual was 3 : `. An additional msg can be tacked on the end. 
 
 ```python
-self.assertExpectTableRowCountToEqual(df, 3, "my bespoke message")
+self.expect_table_row_count_to_equal(df, 3, "my bespoke message")
 ``` 
 
 The full response would be `expected row count is 4 the actual was 3 : my bespoke message`
@@ -48,18 +48,18 @@ In practice we have found that using several expectations is a good way to provi
 If we were looking at ranges for `col_1` we could see that 1 and 2 are the most common value, however there is an outlier of 7. Therefore if we were to use the range expectation. 
 
 ```python
-assertExpectColumnValuesToBeBetween(df, min_value=1, max_value=7)
+expect_column_values_to_te_between(df, min_value=1, max_value=7)
 ```
 
-Although this would assert correctly, we might want to add some additional confirmation. The expectation `assertExpectColumnMeanToBeBetween` would provide a secondary check to make sure that the overall measure should be closer to 1 or 2.
+Although this would assert correctly, we might want to add some additional confirmation. The expectation `expect_column_values_to_te_between` would provide a secondary check to make sure that the overall measure should be closer to 1 or 2.
 
 ```python
-assertExpectColumnMeanToBeBetween(df, min_value=1, max_value=3)
+expect_column_values_to_te_between(df, min_value=1, max_value=3)
 ```
 
 ## Expectations with Multiple Layers of Assertions
 
-If we wanted to test the value counts (pandas function) of a column, we can use the `self.assertExpectColumnValueCountsPercentToBeBetween` assertion.
+If we wanted to test the value counts (pandas function) of a column, we can use the `self.assert_expect_column_value_counts_percent_to_be_between` assertion.
 
 ```python
 df = pd.DataFrame(
@@ -74,7 +74,7 @@ value_counts = {
      "Maybe": {"min": 5, "max": 15},
 }
 
-self.assertExpectColumnValueCountsPercentToBeBetween(df, "col_1", value_counts)
+self.assert_expect_column_value_counts_percent_to_be_between(df, "col_1", value_counts)
 ```
 
 This allows a percentage range of the occurrences of a particular entry. In this example, we know that the majority, though slim is more 'Y'. However if we combined a `assertExpectTableColumnsToMatchSet` assertion. This would check only `Y/N/Maybe` are the only available values alongside the value counts, would check the overall grouping counts.
